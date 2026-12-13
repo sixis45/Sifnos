@@ -15,9 +15,9 @@ const CSP = [
   "default-src 'self'",
   "img-src 'self' data: https://lh3.googleusercontent.com",
   "style-src 'self' 'unsafe-inline'",
-  "script-src 'self'",
+  "script-src 'self' https://analytics.matejdoljak.com",
   "font-src 'self'",
-  "connect-src 'self'",
+  "connect-src 'self' https://analytics.matejdoljak.com",
   "form-action 'self' mailto:",
   "frame-ancestors 'none'",
   "base-uri 'self'",
@@ -60,6 +60,8 @@ async function draftPage(file, { assets, familyPill, label, footerEnd, footerNot
     `<link rel="stylesheet" href="${assets}css/styles.css">\n  <style>.pill.pill-draft { border: 0; background: #ffdbcc; color: #713718; letter-spacing: 0.04em; text-transform: none; }</style>`);
   html = replaceOnce(html, file, familyPill, `${familyPill}\n            <span class="pill pill-draft">${label}</span>`);
   html = replaceOnce(html, file, footerEnd, footerEnd.replace('</p>', `&nbsp;· ${footerNote}</p>`));
+  // Own visitor statistics (SitePilot), only on this preview
+  html = replaceOnce(html, file, '</head>', '<script defer src="https://analytics.matejdoljak.com/t/sp_89qckgq6s3.js"></script>\n</head>');
   await writeFile(`${OUT}/${file}`, html);
 }
 
@@ -76,7 +78,7 @@ await draftPage('index.html', {
   familyPill: '<span class="pill pill-family"><span class="pulse-dot" aria-hidden="true"></span>Family run</span>',
   label: 'Concept redesign&nbsp;· not the official site&nbsp;· AI photos',
   footerEnd: 'Artemonas, Sifnos, Greece</p>',
-  footerNote: 'Concept redesign by <a href="https://matejdoljak.com/work/aggelis/">Matej Doljak</a>, not the villa’s official website',
+  footerNote: 'Concept redesign by <a href="https://matejdoljak.com/work/aggelis/">Matej Doljak</a>, not the villa’s official website. Visits are counted without cookies: <a href="https://matejdoljak.com/privacy/">privacy</a>',
 });
 
 await draftPage('el/index.html', {
@@ -84,7 +86,7 @@ await draftPage('el/index.html', {
   familyPill: '<span class="pill pill-family"><span class="pulse-dot" aria-hidden="true"></span>Οικογενειακή φιλοξενία</span>',
   label: 'Πρόταση ανασχεδιασμού&nbsp;· όχι ο επίσημος ιστότοπος&nbsp;· φωτογραφίες AI',
   footerEnd: 'Αρτεμώνας, Σίφνος, Ελλάδα</p>',
-  footerNote: 'Πρόταση ανασχεδιασμού από τον <a href="https://matejdoljak.com/work/aggelis/">Matej Doljak</a>, όχι ο επίσημος ιστότοπος της βίλας',
+  footerNote: 'Πρόταση ανασχεδιασμού από τον <a href="https://matejdoljak.com/work/aggelis/">Matej Doljak</a>, όχι ο επίσημος ιστότοπος της βίλας. Οι επισκέψεις μετρώνται χωρίς cookies: <a href="https://matejdoljak.com/privacy/">απόρρητο</a>',
 });
 
 await writeFile(`${OUT}/_headers`, HEADERS);

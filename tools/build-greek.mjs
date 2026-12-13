@@ -240,8 +240,8 @@ const T = [
   ['>Your name<', '>Το όνομά σας<'],
   ['>Message <span class="optional">(optional)</span>', '>Μήνυμα <span class="optional">(προαιρετικό)</span>'],
   ['Send enquiry<svg', 'Αποστολή αιτήματος<svg'],
-  ["This opens your email app with your enquiry filled in. We don't store any data on this website.",
-   'Ανοίγει την εφαρμογή email σας με το αίτημα έτοιμο. Δεν αποθηκεύουμε δεδομένα σε αυτόν τον ιστότοπο.'],
+  ["This opens your email app with your enquiry filled in. This website doesn't store your enquiry.",
+   'Ανοίγει την εφαρμογή email σας με το αίτημα έτοιμο. Αυτός ο ιστότοπος δεν αποθηκεύει το αίτημά σας.'],
 
   // ---- Footer ----
   ['A traditional Cycladic cottage in the hills of Artemonas, between whitewashed stone and the blue Aegean.',
